@@ -1,0 +1,12 @@
+services:
+  proxypool-web:
+    build: .
+    image: proxypool-web:latest
+    container_name: proxypool-web
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PROXYPOOL_DB=/app/data/proxypool.sqlite3
